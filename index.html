@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clube dos Hobbies entre Garotas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Poppins:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0c359e;
+      --pink: #ee99c2;
+      --pink-light: rgba(238, 153, 194, 0.15);
+      --pink-border: rgba(238, 153, 194, 0.35);
+      --white: #fff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      color: var(--pink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 48px 20px 64px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Background decorative circles */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    body::before {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(238,153,194,0.13) 0%, transparent 70%);
+      top: -100px;
+      right: -120px;
+    }
+    body::after {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(238,153,194,0.09) 0%, transparent 70%);
+      bottom: -80px;
+      left: -80px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-family: 'Shrikhand', serif;
+      font-size: clamp(1.6rem, 5vw, 2.1rem);
+      color: var(--pink);
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+
+    }
+
+    .header .sub {
+
+      text-transform: uppercase;
+      color: rgba(238,153,194,0.65);
+      margin-top: 6px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--pink), transparent);
+      margin: 18px auto;
+    }
+
+    /* ── Sobre ── */
+    .sobre {
+      text-align: center;
+
+      color: rgba(238,153,194,0.85);
+      max-width: 420px;
+      margin-bottom: 32px;
+      padding: 0 4px;
+    }
+
+    /* ── Buttons / Links ── */
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: var(--bg);
+
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.015);
+
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--pink);
+      border: 1.8px solid var(--pink);
+    }
+    .btn-outline:hover {
+      background: var(--pink-light);
+      transform: translateY(-2px) scale(1.015);
+
+    }
+
+    .btn-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    /* ── Accordion sections ── */
+    .sections {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section {
+      border: 1.5px solid var(--pink-border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--pink-light);
+      backdrop-filter: blur(6px);
+    }
+
+    .section-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      color: var(--pink);
+      font-family: 'Shrikhand', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+      text-align: left;
+      gap: 10px;
+    }
+
+    .section-toggle .arrow {
+      font-size: 0.7rem;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    .section.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .section-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 20px;
+    }
+
+    .section.open .section-body {
+      max-height: 600px;
+      padding: 0 20px 18px;
+    }
+
+    .section-body p,
+    .section-body li {
+
+      color: rgba(238,153,194,0.85);
+    }
+
+    .section-body ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .section-body ul li::before {
+      content: '◽ ';
+      font-size: 0.65rem;
+    }
+
+    .section-body p + p {
+      margin-top: 8px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 48px;
+
+      text-transform: uppercase;
+      color: rgba(238,153,194,0.35);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <h1>Clube de Hobbies<br>para mulheres</h1>
+      <p class="sub">Porto Velho · RO .✦ ݁˖</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="sobre">
+      Um refúgio criativo e seguro feito por mulheres, para mulheres.
+      Encontros presenciais mensais, comunidade online ativa e muita troca de experiências.
+      Aqui não existe certo ou errado: só muita criatividade, amizade e diversão. 💕
+    </p>
+
+    <!-- Links principais -->
+    <div class="links">
+      <a
+        class="btn btn-primary"
+        href="https://docs.google.com/forms/d/e/1FAIpQLScq4ZG3LtpL5JD7zACvh18UyvS8aNUq_NdjJ-CVcrFswVutIQ/viewform?usp=header"
+        target="_blank"
+        rel="noopener"
+      >
+        <!-- Form icon -->
+        <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15h8v1.5H8V15zm0-3h8v1.5H8V12zm0-3h5v1.5H8V9z"/>
+        </svg>
+        Quero me inscrever!
+      </a>
+
+      <a
+        class="btn btn-outline"
+        href="https://www.instagram.com/clubedoshobbiesentregarotas"
+        target="_blank"
+        rel="noopener"
+      >
+        <!-- Instagram icon -->
+        <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+        </svg>
+        @clubedoshobbiesentregarotas
+      </a>
+    </div>
+
+    <!-- Seções acordeon -->
+    <div class="sections">
+
+      <div class="section" id="sec-sobre">
+        <button class="section-toggle" onclick="toggle('sec-sobre')">
+          𝐒𝐎𝐁𝐑𝐄 𝐎 𝐂𝐋𝐔𝐁𝐄 .✦ ݁˖
+          <span class="arrow">▼</span>
+        </button>
+        <div class="section-body">
+          <p>Um refúgio criativo e seguro feito por mulheres, para mulheres em Porto Velho.</p>
+          <p>Nosso objetivo é sair da rotina, experimentar novos hobbies e construir amizades reais através da criatividade e da troca de experiências.</p>
+          <p>Funcionamos com encontros presenciais mensais para colocar a mão na massa juntas, além de uma comunidade online ativa com desafios diários e compartilhamento de inspirações.</p>
+          <p>Aqui não existe certo ou errado na hora de criar. O foco é ter a mente aberta, se divertir e somar com o grupo.</p>
+        </div>
+      </div>
+
+      <div class="section" id="sec-como">
+        <button class="section-toggle" onclick="toggle('sec-como')">
+          𝐂𝐎𝐌𝐎 𝐅𝐔𝐍𝐂𝐈𝐎𝐍𝐀 .✦ ݁˖
+          <span class="arrow">▼</span>
+        </button>
+        <div class="section-body">
+          <ul>
+            <li><strong>Encontros Mensais</strong> — Uma vez por mês, nos reunimos presencialmente para testar um hobby novo juntas, compartilhar materiais e criar conexões reais.</li>
+            <li><strong>Atividades Diárias</strong> — Na nossa comunidade online, temos micro-desafios criativos e visuais todos os dias. São coisas simples e rápidas para quebrar a rotina.</li>
+            <li><strong>Esquenta de Fim de Semana</strong> — Nos dias que antecedem o encontro oficial, lançamos desafios extras mais elaborados para entrarmos no clima juntas.</li>
+            <li><strong>Comunidade Organizada</strong> — Grupos divididos por temas: conversa livre, mural de avisos oficiais e um cantinho só para referências e inspirações.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section" id="sec-participar">
+        <button class="section-toggle" onclick="toggle('sec-participar')">
+          𝐂𝐎𝐌𝐎 𝐏𝐀𝐑𝐓𝐈𝐂𝐈𝐏𝐀𝐑 .✦ ݁˖
+          <span class="arrow">▼</span>
+        </button>
+        <div class="section-body">
+          <p>O clube possui um número fechado de participantes para garantir a qualidade dos encontros e um ambiente sempre acolhedor. Mas o grupo é rotativo e estamos sempre abrindo novas vagas a cada ciclo!</p>
+          <ul>
+            <li>Acesse o link acima e preencha o formulário de interesse.</li>
+            <li>Aguarde na nossa lista de espera.</li>
+            <li>Assim que novas vagas surgirem, entraremos em contato diretamente com você.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="footer">feito com amor para mulheres criativas</p>
+  </div>
+
+  <script>
+    function toggle(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
